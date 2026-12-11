@@ -124,6 +124,103 @@ if (ambientContext) {
   resizeCanvas();
 }
 
+const hero = document.querySelector(".hero");
+const reducedHeroMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (hero) {
+  const canvas = document.createElement("canvas");
+  canvas.className = "hero-wave-canvas";
+  canvas.setAttribute("aria-hidden", "true");
+  hero.prepend(canvas);
+  const context = canvas.getContext("2d");
+  const base = document.createElement("canvas");
+  const baseContext = base.getContext("2d");
+  const photo = new Image();
+  photo.src = new URL("../figures/site/Background.jpg", document.currentScript.src).href;
+  const surface = document.createElement("canvas");
+  const surfaceContext = surface.getContext("2d");
+  let ripples = [];
+  let visible = true;
+  let frame = null;
+  let lastFrame = 0;
+  const wavePadding = 24;
+  const rippleDuration = 1600;
+
+  const resizeHero = () => {
+    if (!context || !baseContext || !photo.complete || !photo.naturalWidth) return;
+    const rect = hero.getBoundingClientRect();
+    canvas.width = Math.max(1, Math.min(480, Math.round(rect.width / 2.5)));
+    canvas.height = Math.max(1, Math.round(canvas.width * rect.height / rect.width));
+    surface.width = canvas.width;
+    surface.height = canvas.height + wavePadding * 2;
+    base.width = canvas.width + wavePadding * 2;
+    base.height = canvas.height + wavePadding * 2;
+    const scale = Math.max(base.width / photo.naturalWidth, base.height / photo.naturalHeight);
+    const width = photo.naturalWidth * scale;
+    const height = photo.naturalHeight * scale;
+    baseContext.drawImage(photo, (base.width - width) / 2, (base.height - height) / 2, width, height);
+  };
+
+  const drawHero = (time) => {
+    frame = null;
+    if (reducedHeroMotion.matches || document.hidden || !visible) return;
+    if (time - lastFrame >= 33) {
+      lastFrame = time;
+      const phase = time * .00025;
+      const { width, height } = canvas;
+
+      // Cross two travelling waves so crests rise and fall as they move sideways.
+      for (let y = 0; y < surface.height; y += 2) {
+        const shift = 12 * Math.sin(y / height * 5 - phase);
+        surfaceContext.drawImage(base, wavePadding + shift, y, width, 2, 0, y, width, 2);
+      }
+      const verticalShift = x => 14 * Math.sin(x / width * 8 - phase)
+        + 4 * Math.sin(x / width * 14 + phase * .7);
+      for (let x = 0; x < width; x += 2) {
+        context.drawImage(surface, x, wavePadding + verticalShift(x), 2, height, x, 0, 2, height);
+      }
+
+      ripples = ripples.filter(ripple => time - ripple.start < rippleDuration);
+      for (const ripple of ripples) {
+        const age = Math.max(0, (time - ripple.start) / rippleDuration);
+        const radius = age * 65;
+        const reach = radius + 12;
+        const cx = ripple.x * width;
+        const cy = ripple.y * height;
+        for (let x = Math.max(0, Math.floor((cx - reach) / 4) * 4); x < Math.min(width, cx + reach); x += 4) {
+          const shift = verticalShift(x);
+          for (let y = Math.max(0, Math.floor((cy - reach) / 4) * 4); y < Math.min(height, cy + reach); y += 4) {
+            const distance = Math.hypot(x - cx, y - cy);
+            const band = (distance - radius) / 12;
+            if (Math.abs(band) >= 1) continue;
+            const displacement = 5 * Math.sin(band * Math.PI) * (1 - band * band) * (1 - age);
+            context.drawImage(surface, x, wavePadding + y + shift + displacement, 4, 4, x, y, 4, 4);
+          }
+        }
+      }
+    }
+    frame = requestAnimationFrame(drawHero);
+  };
+
+  const refreshHero = () => {
+    if (frame !== null) cancelAnimationFrame(frame);
+    frame = null;
+    if (!reducedHeroMotion.matches && !document.hidden && visible && photo.complete && photo.naturalWidth) frame = requestAnimationFrame(drawHero);
+  };
+  photo.addEventListener("load", () => { resizeHero(); refreshHero(); });
+  if (photo.complete && photo.naturalWidth) { resizeHero(); refreshHero(); }
+  hero.addEventListener("pointermove", (event) => {
+    const start = performance.now();
+    const last = ripples[ripples.length - 1];
+    if (reducedHeroMotion.matches || (last && start - last.start < 20)) return;
+    const rect = hero.getBoundingClientRect();
+    ripples.push({ start, x: (event.clientX - rect.left) / rect.width, y: (event.clientY - rect.top) / rect.height });
+  }, { passive: true });
+  new ResizeObserver(resizeHero).observe(hero);
+  new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; refreshHero(); }).observe(hero);
+  document.addEventListener("visibilitychange", refreshHero);
+  reducedHeroMotion.addEventListener("change", refreshHero);
+}
+
 let revealObserver;
 if ("IntersectionObserver" in window) {
   revealObserver = new IntersectionObserver((entries) => {
