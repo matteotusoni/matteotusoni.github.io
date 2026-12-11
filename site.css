@@ -131,7 +131,7 @@ main{
 }
 
 .hero-inner{
-  max-width:920px;
+  max-width:var(--maxw);
   margin:0 auto;
   display:flex;
   align-items:center;
@@ -148,8 +148,8 @@ main{
 }
 
 .hero-avatar{
-  width:220px;
-  height:220px;
+  width:240px;
+  height:240px;
   flex:none;
   border-radius:50%;
   object-fit:cover;
@@ -479,18 +479,98 @@ a.timeline-item:focus-visible h3{
 }
 
 .news-item-heading{
-  display:flex;
+  display:grid;
+  grid-template-columns:minmax(0, 1fr) 180px;
   align-items:center;
-  justify-content:space-between;
-  flex-wrap:wrap;
   gap:.5rem 1rem;
 }
 
 .news-item-heading img{
   display:block;
-  width:120px;
-  height:auto;
+  width:180px;
+  height:72px;
   flex:none;
+  object-fit:contain;
+}
+
+.news-logo-frame{
+  display:block;
+  position:relative;
+  width:180px;
+  height:72px;
+  overflow:hidden;
+  flex:none;
+}
+
+.news-logo-frame img{
+  position:absolute;
+  top:19px;
+  left:0;
+  width:180px;
+  height:auto;
+}
+
+.news-institution{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.45rem;
+  width:180px;
+  height:72px;
+  flex:none;
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:.8rem;
+  font-weight:700;
+  line-height:1.15;
+}
+
+.news-institution img{
+  width:48px;
+  height:58px;
+  flex:none;
+}
+
+.news-statphys{
+  color:#18215a;
+  font-family:var(--sans);
+  font-size:.92rem;
+}
+
+.news-statphys img{
+  width:40px;
+  height:40px;
+}
+
+.news-emblem{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:180px;
+  height:72px;
+  padding:.35rem .65rem;
+  flex:none;
+  border:1px solid var(--line);
+  color:var(--accent);
+  background:var(--surface-alt);
+  font-family:var(--serif);
+  font-size:1.15rem;
+  font-weight:700;
+  letter-spacing:.03em;
+}
+
+
+@media (max-width: 560px){
+  .news-item-heading{
+    grid-template-columns:1fr;
+  }
+
+  .news-item-heading > img,
+  .news-item-heading > .news-institution,
+  .news-item-heading > .news-emblem,
+  .news-item-heading > .news-logo-frame{
+    justify-self:center;
+  }
 }
 
 .pub-list{
@@ -571,7 +651,6 @@ a.timeline-item:focus-visible h3{
   margin:2rem 0;
 }
 
-#about h2,
 .about-education > h3,
 .selected-publications > h3{
   font-family:var(--serif);
@@ -845,6 +924,10 @@ a.timeline-item:focus-visible h3{
 }
 
 .page-title{
+  font-size:clamp(2rem, 4vw, 3rem);
+}
+
+#about h2{
   font-size:clamp(2rem, 4vw, 3rem);
 }
 

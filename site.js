@@ -18,6 +18,8 @@ if (ambientContext) {
   let width = 0;
   let height = 0;
   let animationFrame = null;
+  let pointerX = null;
+  let pointerY = null;
 
   const drawParticles = () => {
     ambientContext.clearRect(0, 0, width, height);
@@ -51,6 +53,20 @@ if (ambientContext) {
       ambientContext.beginPath();
       ambientContext.arc(particle.x, particle.y, 1.5, 0, Math.PI * 2);
       ambientContext.fill();
+    }
+
+    if (pointerX !== null && pointerY !== null) {
+      for (const particle of particles) {
+        const distance = Math.hypot(particle.x - pointerX, particle.y - pointerY);
+        if (distance > 110) continue;
+
+        const [red, green, blue] = colors[particle.color];
+        ambientContext.strokeStyle = `rgba(${red}, ${green}, ${blue}, ${(1 - distance / 110) * 0.3})`;
+        ambientContext.beginPath();
+        ambientContext.moveTo(pointerX, pointerY);
+        ambientContext.lineTo(particle.x, particle.y);
+        ambientContext.stroke();
+      }
     }
   };
 
@@ -91,6 +107,17 @@ if (ambientContext) {
     refreshParticles();
   };
 
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType === "touch") return;
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (motionPreference.matches || document.hidden) drawParticles();
+  }, { passive: true });
+  window.addEventListener("pointerleave", () => {
+    pointerX = null;
+    pointerY = null;
+    if (motionPreference.matches || document.hidden) drawParticles();
+  });
   window.addEventListener("resize", resizeCanvas, { passive: true });
   document.addEventListener("visibilitychange", refreshParticles);
   motionPreference.addEventListener("change", refreshParticles);
