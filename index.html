@@ -15,695 +15,58 @@
   <title>Matteo Tusoni | PhD Researcher in Artificial Intelligence</title>
   <meta
     name="description"
-    content="Personal website of Matteo Tusoni, PhD researcher in computer science working on causal inference, financial time series, and scientific machine learning."
+    content="Matteo Tusoni is a PhD researcher in Artificial Intelligence at Sapienza University of Rome, working on machine learning, causal discovery, and time series."
   />
+  <meta name="author" content="Matteo Tusoni" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#f3efe6" />
-  <style>
-    :root{
-      --paper:#f3efe6;
-      --paper-strong:#ede6d8;
-      --surface:#fffdf8;
-      --surface-alt:#f7f2e7;
-      --ink:#1f2430;
-      --muted:#5f6775;
-      --line:#d8cfbf;
-      --accent:#304c6b;
-      --accent-soft:#dbe6f0;
-      --maxw:1120px;
-      --radius:18px;
-      --shadow:0 20px 45px rgba(45, 44, 39, 0.08);
-      --sans:"Avenir Next","Segoe UI",Helvetica,Arial,sans-serif;
-      --serif:"Baskerville","Libre Baskerville","Palatino Linotype",Georgia,serif;
-    }
-
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{
-      margin:0;
-      color:var(--ink);
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.22), rgba(255,255,255,0)),
-        var(--paper);
-      font-family:var(--sans);
-      line-height:1.65;
-    }
-
-    a{color:var(--accent)}
-    img{display:block;max-width:100%}
-
-    .container{
-      width:min(calc(100% - 4rem), var(--maxw));
-      margin:0 auto;
-    }
-
-    .site-header{
-      position:sticky;
-      top:0;
-      z-index:20;
-      background:rgba(243, 239, 230, 0.94);
-      backdrop-filter:blur(10px);
-      border-bottom:1px solid rgba(216, 207, 191, 0.9);
-    }
-
-    .site-header .container{
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:1rem;
-      min-height:74px;
-    }
-
-    .brand{
-      color:var(--ink);
-      text-decoration:none;
-    }
-
-    .brand strong{
-      display:block;
-      font-family:var(--serif);
-      font-size:1.2rem;
-      font-weight:700;
-      letter-spacing:.01em;
-    }
-
-    .brand span{
-      display:block;
-      color:var(--muted);
-      font-size:.85rem;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-
-    .nav{
-      display:flex;
-      flex-wrap:wrap;
-      gap:.85rem 1.15rem;
-    }
-
-    .nav a{
-      color:var(--muted);
-      text-decoration:none;
-      font-size:.94rem;
-      padding-bottom:.3rem;
-      border-bottom:2px solid transparent;
-      transition:color .2s ease, border-color .2s ease;
-    }
-
-    .nav a:hover,
-    .nav a.active{
-      color:var(--ink);
-      border-color:var(--accent);
-    }
-
-    main{
-      padding:2rem 0 4rem;
-    }
-
-    .hero{
-      position:relative;
-      isolation:isolate;
-      padding:5.5rem 0 4.5rem;
-      color:#f7f6f3;
-      text-align:center;
-      background:
-        linear-gradient(180deg, rgba(10,10,20,.6), rgba(10,10,20,.82)),
-        url("Photos/Background.jpg") center/cover no-repeat;
-    }
-
-    .hero-inner{
-      max-width:920px;
-      margin:0 auto;
-      display:flex;
-      align-items:center;
-      gap:2.75rem;
-      text-align:left;
-    }
-
-    .hero-content{
-      flex:1;
-      min-width:0;
-      display:flex;
-      flex-direction:column;
-      align-items:flex-start;
-    }
-
-    .hero-avatar{
-      width:220px;
-      height:220px;
-      flex:none;
-      border-radius:50%;
-      object-fit:cover;
-      border:4px solid rgba(255,255,255,.85);
-      box-shadow:var(--shadow);
-    }
-
-    .hero-role{
-      margin:.6rem 0 0;
-      color:rgba(255,255,255,.8);
-      font-size:1rem;
-      letter-spacing:.04em;
-    }
-
-    .panel,
-    .publication{
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      box-shadow:var(--shadow);
-    }
-
-    .eyebrow{
-      display:inline-block;
-      margin-top:1.1rem;
-      padding:.35rem .75rem;
-      border-radius:999px;
-      background:rgba(255,255,255,.12);
-      color:rgba(255,255,255,.9);
-      border:1px solid rgba(255,255,255,.3);
-      font-size:.78rem;
-      letter-spacing:.1em;
-      text-transform:uppercase;
-    }
-
-    h1,
-    h2,
-    h3{
-      margin:0;
-      font-family:var(--serif);
-      line-height:1.05;
-      font-weight:700;
-    }
-
-    h1{
-      margin-top:0;
-      font-size:clamp(2rem, 3.6vw, 2.7rem);
-      max-width:16ch;
-    }
-
-    .hero-social{
-      display:flex;
-      align-items:center;
-      gap:.9rem;
-    }
-
-    .hero-social a{
-      position:relative;
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      width:38px;
-      height:38px;
-      border-radius:50%;
-      color:#fff;
-      border:1px solid rgba(255,255,255,.4);
-      transition:background .2s ease, transform .2s ease, border-color .2s ease;
-    }
-
-    .copy-tooltip{
-      position:absolute;
-      bottom:calc(100% + 8px);
-      left:50%;
-      transform:translateX(-50%) translateY(4px);
-      background:rgba(20,20,25,.92);
-      color:#fff;
-      font-size:.75rem;
-      font-weight:600;
-      letter-spacing:.02em;
-      padding:.3rem .6rem;
-      border-radius:6px;
-      white-space:nowrap;
-      opacity:0;
-      pointer-events:none;
-      transition:opacity .18s ease, transform .18s ease;
-    }
-
-    .copy-tooltip.is-visible{
-      opacity:1;
-      transform:translateX(-50%) translateY(0);
-    }
-
-    .hero-social a:hover{
-      background:rgba(255,255,255,.15);
-      border-color:rgba(255,255,255,.7);
-      transform:translateY(-1px);
-    }
-
-    .hero-social svg{
-      width:18px;
-      height:18px;
-      fill:currentColor;
-    }
-
-    .hero-lead{
-      margin:1.2rem 0 0;
-      max-width:52ch;
-      color:rgba(255,255,255,.85);
-      font-size:1.04rem;
-    }
-
-    .hero-actions{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:flex-start;
-      gap:.9rem;
-      margin-top:1.5rem;
-    }
-
-    .btn{
-      display:inline-flex;
-      align-items:center;
-      justify-content:center;
-      gap:.45rem;
-      min-height:46px;
-      padding:.78rem 1.1rem;
-      border-radius:999px;
-      text-decoration:none;
-      border:1px solid var(--accent);
-      transition:background .2s ease, color .2s ease, transform .2s ease;
-      font-weight:600;
-      font-family:inherit;
-      font-size:1rem;
-      background:none;
-      cursor:pointer;
-      appearance:none;
-    }
-
-    .btn:hover{
-      transform:translateY(-1px);
-    }
-
-    .btn svg{
-      width:16px;
-      height:16px;
-      flex:none;
-      fill:currentColor;
-    }
-
-    .btn-disabled{
-      opacity:.45;
-      pointer-events:none;
-      cursor:not-allowed;
-    }
-
-    .btn-primary{
-      background:var(--accent);
-      color:#f7f6f3;
-    }
-
-    .btn-secondary{
-      background:transparent;
-      color:var(--accent);
-    }
-
-    .hero .btn-secondary{
-      color:#fff;
-      border-color:rgba(255,255,255,.65);
-    }
-
-    .hero .btn-secondary:hover{
-      background:rgba(255,255,255,.12);
-    }
-
-    .meta-row{
-      display:flex;
-      flex-wrap:wrap;
-      justify-content:flex-start;
-      gap:.7rem 1.2rem;
-      margin-top:1.4rem;
-      color:rgba(255,255,255,.72);
-      font-size:.92rem;
-    }
-
-    .meta-row a{
-      color:#fff;
-    }
-
-    .panel{
-      padding:1.2rem;
-    }
-
-    .section{
-      padding:1rem 0 2.4rem;
-      scroll-margin-top:88px;
-    }
-
-    .section-head{
-      display:flex;
-      align-items:flex-start;
-      justify-content:space-between;
-      flex-wrap:wrap;
-      gap:1rem;
-      margin-bottom:1.2rem;
-    }
-
-    .section-head p{
-      margin:.35rem 0 0;
-      color:var(--muted);
-      max-width:64ch;
-    }
-
-    .coauthors-dropdown{
-      position:relative;
-    }
-
-    .coauthors-toggle .coauthors-caret{
-      transition:transform .2s ease;
-    }
-
-    .coauthors-toggle[aria-expanded="true"] .coauthors-caret{
-      transform:rotate(180deg);
-    }
-
-    .coauthors-list{
-      position:absolute;
-      top:calc(100% + .5rem);
-      right:0;
-      z-index:10;
-      margin:0;
-      padding:.7rem 1rem;
-      list-style:none;
-      background:var(--surface);
-      border:1px solid var(--line);
-      border-radius:14px;
-      box-shadow:var(--shadow);
-      min-width:240px;
-      max-height:260px;
-      overflow-y:auto;
-      display:none;
-    }
-
-    .coauthors-list.is-open{
-      display:block;
-    }
-
-    .coauthors-list li{
-      padding:.35rem 0;
-      color:var(--muted);
-      font-size:.92rem;
-      white-space:nowrap;
-    }
-
-    .coauthors-list li a{
-      color:inherit;
-      text-decoration:none;
-    }
-
-    .coauthors-list li a:hover{
-      text-decoration:underline;
-    }
-
-    .coauthors-list li + li{
-      border-top:1px solid var(--line);
-    }
-
-    .grid-2,
-    .grid-3{
-      display:grid;
-      gap:1rem;
-    }
-
-    .grid-2{grid-template-columns:repeat(2, minmax(0, 1fr))}
-    .grid-3{grid-template-columns:repeat(3, minmax(0, 1fr))}
-
-    .card-title{
-      font-size:1.3rem;
-    }
-
-    .card-subtitle{
-      margin-top:.35rem;
-      color:var(--muted);
-      font-size:.94rem;
-    }
-
-    .list{
-      margin:.9rem 0 0;
-      padding-left:1.1rem;
-      color:var(--muted);
-    }
-
-    .list li + li{
-      margin-top:.45rem;
-    }
-
-    .timeline{
-      display:grid;
-      gap:0;
-      margin-left:.2rem;
-      padding-left:1.8rem;
-      border-left:2px solid var(--line);
-    }
-
-    .timeline-item{
-      position:relative;
-      padding:1.3rem 0;
-      display:grid;
-      grid-template-columns:150px minmax(0, 1fr);
-      gap:1rem;
-      border-bottom:1px solid var(--line);
-    }
-
-    .timeline-item:last-child{
-      border-bottom:none;
-      padding-bottom:.6rem;
-    }
-
-    .timeline-item::before{
-      content:"";
-      position:absolute;
-      top:1.5rem;
-      left:calc(-1.8rem - 5px);
-      width:10px;
-      height:10px;
-      border-radius:50%;
-      background:var(--surface);
-      border:2px solid var(--accent);
-    }
-
-    a.timeline-item{
-      color:inherit;
-      text-decoration:none;
-    }
-
-    a.timeline-item h3{
-      transition:color .2s ease;
-    }
-
-    a.timeline-item:hover::before,
-    a.timeline-item:focus-visible::before{
-      background:var(--accent);
-    }
-
-    a.timeline-item:hover h3,
-    a.timeline-item:focus-visible h3{
-      color:var(--accent);
-    }
-
-    .timeline-date{
-      color:var(--muted);
-      font-size:.82rem;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-      white-space:nowrap;
-      padding-top:.2rem;
-    }
-
-    .timeline-item p{
-      margin:.45rem 0 0;
-      color:var(--muted);
-    }
-
-    .pub-list{
-      display:grid;
-      gap:1rem;
-    }
-
-    .publication{
-      padding:0;
-      overflow:hidden;
-      display:flex;
-      flex-direction:row;
-    }
-
-    .pub-thumb{
-      flex:none;
-      width:360px;
-      aspect-ratio:4 / 3;
-      background:#fff;
-      overflow:hidden;
-    }
-
-    .pub-thumb img{
-      width:100%;
-      height:100%;
-      object-fit:contain;
-    }
-
-    .pub-body{
-      padding:1.2rem;
-      display:flex;
-      flex-direction:column;
-      flex:1;
-      min-width:0;
-    }
-
-    .publication .year{
-      color:var(--muted);
-      font-size:.88rem;
-      text-transform:uppercase;
-      letter-spacing:.08em;
-    }
-
-    .pub-authors{
-      margin:.35rem 0 0;
-      color:var(--muted);
-      font-size:.92rem;
-    }
-
-    .pub-authors .me{
-      color:var(--ink);
-      text-decoration:underline;
-      font-weight:600;
-    }
-
-    .publication p{
-      margin:.65rem 0 0;
-      color:var(--muted);
-    }
-
-    .pub-actions{
-      display:flex;
-      flex-wrap:wrap;
-      gap:.6rem;
-      margin-top:1rem;
-    }
-
-    .btn-sm{
-      min-height:38px;
-      padding:.55rem .9rem;
-      font-size:.85rem;
-    }
-
-    .pub-extra{
-      display:none;
-    }
-
-    #research-grid.is-expanded .pub-extra{
-      display:flex;
-    }
-
-    .research-toggle{
-      display:flex;
-      justify-content:center;
-      margin-top:1.6rem;
-    }
-
-    .footer{
-      padding:0 0 2.5rem;
-      color:var(--muted);
-      text-align:center;
-      font-size:.93rem;
-    }
-
-    [data-reveal]{
-      opacity:0;
-      transform:translateY(18px);
-      transition:opacity .55s ease, transform .55s ease;
-    }
-
-    [data-reveal].is-visible{
-      opacity:1;
-      transform:none;
-    }
-
-    @media (max-width: 960px){
-      .section-head,
-      .timeline-item{
-        grid-template-columns:1fr;
-      }
-    }
-
-    @media (max-width: 740px){
-      .site-header .container{
-        padding:.9rem 0;
-        align-items:flex-start;
-        flex-direction:column;
-      }
-
-      .hero{
-        padding:4rem 0 3rem;
-      }
-
-      .hero-inner{
-        flex-direction:column;
-        text-align:center;
-      }
-
-      .hero-content{
-        align-items:center;
-      }
-
-      .hero-actions,
-      .meta-row{
-        justify-content:center;
-      }
-
-      .hero-avatar{
-        width:140px;
-        height:140px;
-      }
-
-      .panel{
-        padding:1.1rem;
-      }
-
-      .timeline{
-        padding-left:1.2rem;
-      }
-
-      .timeline-item{
-        padding:1.1rem 0;
-      }
-
-      .timeline-item::before{
-        left:calc(-1.2rem - 5px);
-      }
-
-      .grid-2,
-      .grid-3{
-        grid-template-columns:1fr;
-      }
-
-      .publication{
-        flex-direction:column;
-      }
-
-      .pub-thumb{
-        width:100%;
-      }
-
-      .coauthors-list{
-        left:0;
-        right:0;
-        min-width:0;
-      }
-    }
-
-    @media (max-width: 560px){
-      .container{
-        width:min(calc(100% - 1.2rem), var(--maxw));
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      html{scroll-behavior:auto}
-      [data-reveal]{
-        opacity:1;
-        transform:none;
-        transition:none;
-      }
-      .btn{transition:none}
-    }
-  </style>
+  <link rel="canonical" href="https://matteotusoni.github.io/" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="site.css" />
+  <noscript><style>[data-reveal]{opacity:1;transform:none}</style></noscript>
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:site_name" content="Matteo Tusoni" />
+  <meta property="og:title" content="Matteo Tusoni | PhD Researcher in Artificial Intelligence" />
+  <meta property="og:description" content="Matteo Tusoni is a PhD researcher in Artificial Intelligence at Sapienza University of Rome, working on machine learning, causal discovery, and time series." />
+  <meta property="og:url" content="https://matteotusoni.github.io/" />
+  <meta property="og:image" content="https://matteotusoni.github.io/assets/figures/site/Profile_Picture.jpg" />
+  <meta property="og:image:width" content="800" />
+  <meta property="og:image:height" content="795" />
+  <meta property="og:image:alt" content="Portrait of Matteo Tusoni" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Matteo Tusoni | PhD Researcher in Artificial Intelligence" />
+  <meta name="twitter:description" content="Matteo Tusoni is a PhD researcher in Artificial Intelligence at Sapienza University of Rome, working on machine learning, causal discovery, and time series." />
+  <meta name="twitter:image" content="https://matteotusoni.github.io/assets/figures/site/Profile_Picture.jpg" />
+  <meta name="twitter:image:alt" content="Portrait of Matteo Tusoni" />
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "@id": "https://matteotusoni.github.io/#person",
+      "name": "Matteo Tusoni",
+      "alternateName": "Tusoni Matteo",
+      "url": "https://matteotusoni.github.io/",
+      "jobTitle": "PhD Researcher in Artificial Intelligence",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "Sapienza University of Rome",
+        "url": "https://www.uniroma1.it/en"
+      },
+      "knowsAbout": [
+        "Artificial Intelligence",
+        "Machine Learning",
+        "Causal Discovery",
+        "Time Series Analysis",
+        "Complex Systems"
+      ],
+      "sameAs": [
+        "https://github.com/matteotusoni",
+        "https://www.linkedin.com/in/matteo-tusoni-782207199/",
+        "https://scholar.google.com/citations?user=wDIYHjgAAAAJ&hl=it"
+      ]
+    }
+  </script>
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -730,9 +93,8 @@
 
       <nav class="nav" aria-label="Primary">
         <a href="#about">About Me</a>
-        <a href="#education">Education</a>
-        <a href="#research">Research</a>
-        <a href="#experience">News</a>
+        <a href="pages/research.html">Research</a>
+        <a href="pages/news.html">News</a>
       </nav>
     </div>
   </header>
@@ -740,7 +102,7 @@
   <main id="top">
     <section class="hero">
       <div class="container hero-inner" data-reveal>
-        <img class="hero-avatar" src="Photos/Profile_Picture.jpg" alt="Portrait of Matteo Tusoni" />
+        <img class="hero-avatar" src="assets/figures/site/Profile_Picture.jpg" alt="Portrait of Matteo Tusoni" />
         <div class="hero-content">
           <h1>Matteo Tusoni</h1>
           <p class="hero-role">PhD Researcher in Artificial Intelligence</p>
@@ -749,7 +111,7 @@
             and a focus on rigorous methods for understanding complex systems in macroeconomics and finance.
           </p>
           <div class="hero-actions">
-            <div class="hero-social" aria-label="Social profiles">
+            <div class="hero-social" role="group" aria-label="Contact and social profiles">
               <a href="mailto:matteotusoni@gmail.com" aria-label="Email" id="email-link"><svg><use href="#icon-mail"></use></svg><span class="copy-tooltip" id="email-copy-tooltip" role="status" aria-live="polite">Copied!</span></a>
               <a href="https://github.com/matteotusoni" target="_blank" rel="noopener" aria-label="GitHub"><svg><use href="#icon-github"></use></svg></a>
               <a href="https://www.linkedin.com/in/matteo-tusoni-782207199/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg><use href="#icon-linkedin"></use></svg></a>
@@ -771,302 +133,91 @@
 
         <article data-reveal>
           <p class="card-subtitle">
-            Hi! I&rsquo;m Matteo Tusoni, a PhD researcher in Artificial Intelligence at Sapienza University of Rome.
+            I&rsquo;m a PhD researcher in Computer Science at Sapienza University of Rome, with a background in theoretical physics. I have gained research experience in leading international scientific environments, including the ATLAS collaboration at CERN, the Bank of Italy, and the University of Oxford.
           </p>
           <p class="card-subtitle">
-            My research focuses on developing AI methods for understanding complex systems. I work across machine learning, causal discovery, time series analysis, and agent-based modelling.
+            My current research focuses on machine learning, causal discovery, and time-series analysis, with a particular interest in developing agent-based models to study complex financial and macroeconomic systems.
           </p>
-          <p class="card-subtitle">
-            I currently apply these ideas to financial and macroeconomic systems.
-          </p>
+          <div class="about-education" data-reveal>
+            <h3>Education</h3>
+            <div class="grid-2">
+              <div class="panel">
+                <div class="education-card-head">
+                  <h4><span class="education-degree">PhD</span><br />in Computer Science</h4>
+                  <img src="assets/figures/site/sapienza-logo.png" alt="Sapienza Università di Roma" width="180" height="75" loading="lazy" decoding="async" />
+                </div>
+                <div class="card-subtitle">Sapienza University of Rome &middot; Nov 2024 &ndash; present</div>
+                <ul class="list">
+                  <li>Advisor: Prof. Novella Bartolini.</li>
+                </ul>
+              </div>
+              <div class="panel">
+                <div class="education-card-head">
+                  <h4><span class="education-degree">Master</span><br />in Theoretical Physics</h4>
+                  <img src="assets/figures/site/sapienza-logo.png" alt="Sapienza Università di Roma" width="180" height="75" loading="lazy" decoding="async" />
+                </div>
+                <div class="card-subtitle">Sapienza University of Rome &middot; Mar 2023</div>
+                <ul class="list">
+                  <li>Graduated with 110/110 cum laude.</li>
+                  <li>Thesis on Higgs boson decays and machine learning methods for particle flow reconstruction.</li>
+                  <li>Advisor: Prof. Marumi Kado.</li>
+                  <li>Co-advisor: Dr. Francesco Armando Di Bello.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+          <div class="selected-publications" data-reveal>
+            <h3>Selected Publications</h3>
+            <div class="pub-list selected-pub-list" data-publications="selected">
+              <article id="neural-abm" class="publication" data-reveal>
+                <div class="pub-media pub-media--vertical">
+                  <span class="pub-category pub-category--ml">AI/ML</span>
+                  <div class="pub-thumb pub-thumb--vertical">
+                    <img src="assets/figures/publications/NeuralABM-vertical.png" alt="Neural ABM workflow: ABM design, relaxation and pre-training, and fine-tuning on macro time series" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+                <div class="pub-body">
+                  <div class="pub-heading">
+                    <div class="year">Under review &middot; 2026</div>
+                  </div>
+                  <h3>Micro-Level Inductive Bias Enables Macro-Level Learning of Neural Agent-Based Models</h3>
+                  <p class="pub-authors"><span class="me">Matteo Tusoni</span>, Aldo Glielmo, Andrea Coletta, Nicholas Bishop, Novella Bartolini, Anisoara Calinescu, Michael Wooldridge</p>
+                  <p>
+                    Neural Agent-Based Models (Neural ABMs) can be trained on aggregate data to improve macro-level predictions and recover micro-level behavior.
+                  </p>
+                  <div class="pub-actions">
+                    <a class="btn btn-secondary btn-sm" href="PDFs/NeuralABM.pdf" target="_blank" rel="noopener">PDF</a>
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/matteotusoni/Neural_ABM" target="_blank" rel="noopener">Code</a>
+                    <button type="button" class="btn btn-secondary btn-sm btn-cite" data-cite="@unpublished{tusoni2026neuralabm,&#10; title={Micro-Level Inductive Bias Enables Macro-Level Learning of Neural Agent-Based Models},&#10; author={Tusoni, Matteo and Glielmo, Aldo and Coletta, Andrea and Bishop, Nicholas and Bartolini, Novella and Calinescu, Anisoara and Wooldridge, Michael},&#10; note={Under review},&#10; year={2026}&#10;}">Cite</button>
+                  </div>
+                </div>
+              </article>
+              <article id="placy" class="publication" data-reveal>
+                <div class="pub-media">
+                  <span class="pub-category pub-category--ml">AI/ML</span>
+                  <div class="pub-thumb">
+                    <img src="assets/figures/publications/Placy.png" alt="Figure summarizing: Robust Causal Discovery in Real-World Time Series with Power-Laws" loading="lazy" decoding="async" />
+                  </div>
+                </div>
+                <div class="pub-body">
+                  <div class="pub-heading">
+                    <div class="year">ICML &middot; &#127942; Spotlight &middot; 2026</div>
+                  </div>
+                  <h3>Robust Causal Discovery in Real-World Time Series with Power-Laws</h3>
+                  <p class="pub-authors"><span class="me">Matteo Tusoni</span>, Giuseppe Masi, Andrea Coletta, Aldo Glielmo, Viviana Arrigoni, Novella Bartolini</p>
+                  <p>
+                    A robust causal discovery method leveraging power-law spectral features of time series to amplify causal signals.
+                  </p>
+                  <div class="pub-actions">
+                    <a class="btn btn-secondary btn-sm" href="https://arxiv.org/abs/2507.12257" target="_blank" rel="noopener">Link</a>
+                    <a class="btn btn-secondary btn-sm" href="https://github.com/matteotusoni/PLACy" target="_blank" rel="noopener"><svg><use href="#icon-github"></use></svg>GitHub</a>
+                    <button type="button" class="btn btn-secondary btn-sm btn-cite" data-cite="@InProceedings{pmlr-v306-tusoni26a,&#10;  title = {Robust Causal Discovery in Real-World Time Series with Power-Laws},&#10;  author = {Tusoni, Matteo and Masi, Giuseppe and Coletta, Andrea and Glielmo, Aldo and Arrigoni, Viviana and Bartolini, Novella},&#10;  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},&#10;  pages = {122775--122807},&#10;  year = {2026},&#10;  editor = {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},&#10;  volume = {306},&#10;  series = {Proceedings of Machine Learning Research},&#10;  month = {06--11 Jul},&#10;  publisher = {PMLR},&#10;  pdf = {https://raw.githubusercontent.com/mlresearch/v306/main/assets/tusoni26a/tusoni26a.pdf},&#10;  url = {https://proceedings.mlr.press/v306/tusoni26a.html},&#10;  abstract = {Exploring causal relationships in stochastic time series is a challenging yet crucial task with a vast range of applications, including finance, economics, neuroscience, and climate science. Many algorithms for Causal Discovery (CD) have been proposed; however, they often exhibit a high sensitivity to noise, resulting in spurious causal inferences on real data. In this paper, we observe that the frequency spectra of many real-world time series follow a power-law distribution, notably due to an inherent self-organizing behavior. Leveraging this insight, we build a robust CD method based on the extraction of power-law spectral features that amplify genuine causal signals. Our method consistently outperforms state-of-the-art alternatives on both synthetic benchmarks and real-world datasets with known causal structures, demonstrating its robustness and practical relevance.}&#10;}">Cite</button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
         </article>
-      </div>
-    </section>
-
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <h2>Education</h2>
-          </div>
-        </div>
-
-        <div class="grid-2">
-          <article class="panel" data-reveal>
-            <h3 class="card-title">PhD in Computer Science</h3>
-            <div class="card-subtitle">Sapienza University of Rome &middot; Nov 2024 - present</div>
-            <ul class="list">
-              <li>Research focus on causality in time series data, with specific attention to financial markets.</li>
-              <li>Advisor: Prof. Novella Bartolini.</li>
-            </ul>
-          </article>
-
-          <article class="panel" data-reveal>
-            <h3 class="card-title">Master's degree in Theoretical Physics</h3>
-            <div class="card-subtitle">Sapienza University of Rome &middot; Mar 2023</div>
-            <ul class="list">
-              <li>Graduated with 110/110 cum laude.</li>
-              <li>Thesis on Higgs boson decays and machine learning methods for particle flow reconstruction.</li>
-              <li>Advisor: Prof. Marumi Kado. Co-Advisor: PhD. Francesco Armando di Bello.</li>
-            </ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="research" class="section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <h2>Publications</h2>
-          </div>
-          <div class="coauthors-dropdown">
-            <button type="button" class="btn btn-secondary btn-sm coauthors-toggle" id="coauthors-toggle-btn" aria-expanded="false" aria-controls="coauthors-list">
-              Co-authors
-              <svg class="coauthors-caret" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" /></svg>
-            </button>
-            <ul class="coauthors-list" id="coauthors-list">
-              <li><a href="https://scholar.google.com/citations?user=iibZFkYAAAAJ&hl=en" target="_blank" rel="noopener">Eilam Gross</a></li>
-              <li><a href="https://scholar.google.com/citations?user=EZjSxgwAAAAJ&hl=en" target="_blank" rel="noopener">Kyle Cranmer</a></li>
-              <li><a href="https://scholar.google.com/citations?user=FacGNwsAAAAJ&hl=en" target="_blank" rel="noopener">Sanmay Ganguly</a></li>
-              <li><a href="https://scholar.google.com/citations?user=svzOc0UAAAAJ&hl=en" target="_blank" rel="noopener">Lukas Heinrich</a></li>
-              <li><a href="https://scholar.google.com/citations?user=tSv2TsEAAAAJ&hl=en" target="_blank" rel="noopener">Jonathan Shlomi</a></li>
-              <li><a href="https://scholar.google.com/citations?user=8ZIn7fYAAAAJ&hl=en" target="_blank" rel="noopener">Novella Bartolini</a></li>
-              <li><a href="https://scholar.google.com/citations?user=ux0SMq4AAAAJ&hl=en" target="_blank" rel="noopener">Aldo Glielmo</a></li>
-              <li><a href="https://scholar.google.com/citations?user=yiLW210AAAAJ&hl=en" target="_blank" rel="noopener">Etienne Dreyer</a></li>
-              <li><a href="https://scholar.google.com/citations?user=O50E4VMAAAAJ&hl=en" target="_blank" rel="noopener">Andrea Coletta</a></li>
-              <li><a href="https://scholar.google.com/citations?user=HeeE_DwAAAAJ&hl=en" target="_blank" rel="noopener">Viviana Arrigoni</a></li>
-              <li><a href="https://scholar.google.com/citations?user=WdfBrXAAAAAJ&hl=en" target="_blank" rel="noopener">Anton Charkin-Gorbulin</a></li>
-              <li><a href="https://scholar.google.com/citations?user=WMu-pA8AAAAJ&hl=en" target="_blank" rel="noopener">Giuseppe Masi</a></li>
-              <li>Anna Ivina</li>
-              <li>Francesco Armando Di Bello</li>
-              <li>Lorenzo Santi</li>
-              <li>Marumi Kado</li>
-              <li>Nilotpal Kakati</li>
-              <li>Patrick Rieck</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="pub-list" id="research-grid">
-          <article class="publication" data-reveal>
-            <div class="pub-thumb">
-              <img src="Photos/Placy.png" alt="Figure summarizing: Robust Causal Discovery in Real-World Time Series with Power-Laws" />
-            </div>
-            <div class="pub-body">
-              <div class="year">ICML &middot; &#127942; Spotlight &middot; 2026</div>
-              <h3>Robust Causal Discovery in Real-World Time Series with Power-Laws</h3>
-              <p class="pub-authors"><span class="me">Matteo Tusoni</span>, Giuseppe Masi, Andrea Coletta, Aldo Glielmo, Viviana Arrigoni, Novella Bartolini</p>
-              <p>
-                A robust causal discovery method leveraging power-law spectral features of time series to amplify causal signals.
-              </p>
-              <div class="pub-actions">
-                <a class="btn btn-secondary btn-sm" href="https://arxiv.org/abs/2507.12257" target="_blank" rel="noopener">Link</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/matteotusoni/PLACy" target="_blank" rel="noopener"><svg><use href="#icon-github"></use></svg>GitHub</a>
-                <button type="button" class="btn btn-secondary btn-sm btn-cite" data-cite="@InProceedings{pmlr-v306-tusoni26a,&#10;  title = {Robust Causal Discovery in Real-World Time Series with Power-Laws},&#10;  author = {Tusoni, Matteo and Masi, Giuseppe and Coletta, Andrea and Glielmo, Aldo and Arrigoni, Viviana and Bartolini, Novella},&#10;  booktitle = {Proceedings of the 43rd International Conference on Machine Learning},&#10;  pages = {122775--122807},&#10;  year = {2026},&#10;  editor = {Zhang, Tong and Dudik, Miroslav and Jaggi, Martin and Agarwal, Alekh and Li, Sharon and Schuurmans, Dale and Zhu, Jerry and Berkenkamp, Felix and Dong, Hanze and Bietti, Alberto},&#10;  volume = {306},&#10;  series = {Proceedings of Machine Learning Research},&#10;  month = {06--11 Jul},&#10;  publisher = {PMLR},&#10;  pdf = {https://raw.githubusercontent.com/mlresearch/v306/main/assets/tusoni26a/tusoni26a.pdf},&#10;  url = {https://proceedings.mlr.press/v306/tusoni26a.html},&#10;  abstract = {Exploring causal relationships in stochastic time series is a challenging yet crucial task with a vast range of applications, including finance, economics, neuroscience, and climate science. Many algorithms for Causal Discovery (CD) have been proposed; however, they often exhibit a high sensitivity to noise, resulting in spurious causal inferences on real data. In this paper, we observe that the frequency spectra of many real-world time series follow a power-law distribution, notably due to an inherent self-organizing behavior. Leveraging this insight, we build a robust CD method based on the extraction of power-law spectral features that amplify genuine causal signals. Our method consistently outperforms state-of-the-art alternatives on both synthetic benchmarks and real-world datasets with known causal structures, demonstrating its robustness and practical relevance.}&#10;}">Cite</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="publication" data-reveal>
-            <div class="pub-thumb">
-              <img src="Photos/Recontruction_particles.png" alt="Figure summarizing: Reconstructing particles in jets using set transformer and hypergraph prediction networks" />
-            </div>
-            <div class="pub-body">
-              <div class="year">European Physical Journal &middot; 2023</div>
-              <h3>Reconstructing particles in jets using set transformer and hypergraph prediction networks</h3>
-              <p class="pub-authors">Francesco Armando Di Bello, Etienne Dreyer, Sanmay Ganguly, Eilam Gross, Lukas Heinrich, Anna Ivina, Marumi Kado, Nilotpal Kakati, Lorenzo Santi, Jonathan Shlomi, <span class="me">Matteo Tusoni</span></p>
-              <p>
-                Development of set-to-set neural architectures for particle reconstruction in fully simulated calorimeter events.
-              </p>
-              <div class="pub-actions">
-                <a class="btn btn-secondary btn-sm" href="https://link.springer.com/article/10.1140/epjc/s10052-023-11677-7" target="_blank" rel="noopener">Link</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/nilotpal09/hg-tspn-pflow" target="_blank" rel="noopener"><svg><use href="#icon-github"></use></svg>GitHub</a>
-                <button type="button" class="btn btn-secondary btn-sm btn-cite" data-cite="@article{dibello2023reconstructing,&#10;  title={Reconstructing particles in jets using set transformer and hypergraph prediction networks},&#10;  author={Di Bello, Francesco Armando and Dreyer, Etienne and Ganguly, Sanmay and Gross, Eilam and Heinrich, Lukas and Ivina, Anna and Kado, Marumi and Kakati, Nilotpal and Santi, Lorenzo and Shlomi, Jonathan and Tusoni, Matteo},&#10;  journal={The European Physical Journal C},&#10;  volume={83},&#10;  number={7},&#10;  pages={596},&#10;  year={2023},&#10;  publisher={Springer},&#10;  doi={10.1140/epjc/s10052-023-11677-7}&#10;}">Cite</button>
-              </div>
-            </div>
-          </article>
-
-          <article class="publication pub-extra" data-reveal>
-            <div class="pub-thumb">
-              <img src="Photos/Calorimeter.png" alt="Figure summarizing: Configurable calorimeter simulation for AI applications" />
-            </div>
-            <div class="pub-body">
-              <div class="year">Machine Learning: Science and Technology &middot; 2023</div>
-              <h3>Configurable calorimeter simulation for AI applications</h3>
-              <p class="pub-authors">Anton Charkin-Gorbulin, Kyle Cranmer, Francesco Armando Di Bello, Etienne Dreyer, Sanmay Ganguly, Eilam Gross, Lukas Heinrich, Marumi Kado, Nilotpal Kakati, Patrick Rieck, Lorenzo Santi, <span class="me">Matteo Tusoni</span></p>
-              <p>
-                A configurable calorimeter simulation supporting machine learning workflows in high-energy physics.
-              </p>
-              <div class="pub-actions">
-                <a class="btn btn-secondary btn-sm" href="https://iopscience.iop.org/article/10.1088/2632-2153/acf186" target="_blank" rel="noopener">Link</a>
-                <a class="btn btn-secondary btn-sm" href="https://github.com/cocoa-hep/cocoa-hep" target="_blank" rel="noopener"><svg><use href="#icon-github"></use></svg>GitHub</a>
-                <button type="button" class="btn btn-secondary btn-sm btn-cite" data-cite="@article{Charkin-Gorbulin_2023,&#10;  doi={10.1088/2632-2153/acf186},&#10;  url={https://doi.org/10.1088/2632-2153/acf186},&#10;  year={2023},&#10;  month={sep},&#10;  publisher={IOP Publishing},&#10;  volume={4},&#10;  number={3},&#10;  pages={035042},&#10;  author={Charkin-Gorbulin, Anton and Cranmer, Kyle and Di Bello, Francesco Armando and Dreyer, Etienne and Ganguly, Sanmay and Gross, Eilam and Heinrich, Lukas and Kado, Marumi and Kakati, Nilotpal and Rieck, Patrick and Santi, Lorenzo and Tusoni, Matteo},&#10;  title={Configurable calorimeter simulation for AI applications},&#10;  journal={Machine Learning: Science and Technology}&#10;}">Cite</button>
-              </div>
-            </div>
-          </article>
-        </div>
-
-        <div class="research-toggle">
-          <button type="button" class="btn btn-secondary" id="research-toggle-btn" aria-expanded="false" aria-controls="research-grid">
-            See all publications
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <section id="experience" class="section">
-      <div class="container">
-        <div class="section-head" data-reveal>
-          <div>
-            <h2>News</h2>
-          </div>
-        </div>
-
-        <div class="timeline">
-          <a class="timeline-item" data-reveal href="https://arxiv.org/abs/2507.12257" target="_blank" rel="noopener">
-            <div class="timeline-date">Jul 2026</div>
-            <div>
-              <h3>ICML 2026 &middot; &#127942; Spotlight</h3>
-              <div class="card-subtitle">Seoul, South Korea</div>
-              <p>
-                Presented &ldquo;Robust Causal Discovery in Real-World Time Series with Power-Laws&rdquo; as a Spotlight paper, ranked in the top 2% of submissions.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://cfe.columbia.edu/content/mlss2" target="_blank" rel="noopener">
-            <div class="timeline-date">Jun 2026</div>
-            <div>
-              <h3>Machine Learning Summer School NYC 2026</h3>
-              <div class="card-subtitle">Columbia University &middot; New York, USA</div>
-              <p>
-                Fully funded participant in a competitive two-week residential programme in advanced machine learning.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.di.uniroma1.it/" target="_blank" rel="noopener">
-            <div class="timeline-date">May 2026</div>
-            <div>
-              <h3>EcoIDEA &ndash; Eco-friendly Inference in Distributed Learning</h3>
-              <div class="card-subtitle">Sapienza University of Rome &middot; Rome, Italy</div>
-              <p>
-                Listed participant in this Sapienza-funded research project (2026&ndash;2029) on energy- and resource-efficient inference in distributed AI systems, awarded under the Sapienza &ldquo;Ricerca scientifica 2025 &ndash; Progetti Grandi&rdquo; call. Scientific coordinator: Prof. Salvatore Pontarelli.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.gresearch.com/spring-into-quant-finance/" target="_blank" rel="noopener">
-            <div class="timeline-date">Apr 2026</div>
-            <div>
-              <h3>G-Research &ndash; Spring into Quant Finance</h3>
-              <div class="card-subtitle">G-Research &middot; London, UK</div>
-              <p>
-                Fully funded participant, selected among the top 1% of applicants for a programme in quantitative finance and research.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.cs.ox.ac.uk/research/ai_ml/" target="_blank" rel="noopener">
-            <div class="timeline-date">Feb 2026 - May 2026</div>
-            <div>
-              <h3>Visiting Researcher, Department of Computer Science</h3>
-              <div class="card-subtitle">University of Oxford &middot; Oxford, UK</div>
-              <p>
-                Developed and analyzed differentiable approaches to agent-based model simulations for economic and financial systems.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.uniroma1.it/en/pagina/bando-la-ricerca-scientifica-di-ateneo" target="_blank" rel="noopener">
-            <div class="timeline-date">Jan 2026</div>
-            <div>
-              <h3>Sapienza&rsquo;s Call for Scientific Research Grant</h3>
-              <div class="card-subtitle">Sapienza University of Rome &middot; Rome, Italy</div>
-              <p>
-                Awarded competitive seed funding for an independent research project.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://sites.google.com/view/ECAI25-ai-fin" target="_blank" rel="noopener">
-            <div class="timeline-date">Oct 2025</div>
-            <div>
-              <h3>ECAI 2025 &ndash; AIFin Satellite Workshop</h3>
-              <div class="card-subtitle">Bologna, Italy</div>
-              <p>
-                Presented &ldquo;Causal Discovery for Stochastic Power Law Time Series&rdquo; at the Workshop on AI in Finance.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.bankit.art" target="_blank" rel="noopener">
-            <div class="timeline-date">Jan 2025 - Aug 2025</div>
-            <div>
-              <h3>PhD Internship, Applied Research Team</h3>
-              <div class="card-subtitle">Bank of Italy &middot; Rome, Italy</div>
-              <p>
-                Studied causal inference techniques for macroeconomic time series and explored multi-agent system models for macroeconomic simulations.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://sites.google.com/view/cef-statphys29/home" target="_blank" rel="noopener">
-            <div class="timeline-date">Jul 2025</div>
-            <div>
-              <h3>Complexity in Economics &amp; Finance &ndash; StatPhys29 Satellite Workshop</h3>
-              <div class="card-subtitle">CREF &middot; Rome, Italy</div>
-              <p>
-                Presented &ldquo;Placy &ndash; Power law causal Discovery.&rdquo; Rome hosted satellite workshops for the StatPhys29 conference in July 2025, while the main international statistical physics conference took place in Florence.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.ey.com/en_us" target="_blank" rel="noopener">
-            <div class="timeline-date">May 2024 - Nov 2024</div>
-            <div>
-              <h3>Senior Data Scientist</h3>
-              <div class="card-subtitle">Ernst &amp; Young S.p.A. &middot; Rome, Italy</div>
-              <p>
-                Worked on applied data science and AI projects in a professional consulting environment.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://www.leonardo.com/en/" target="_blank" rel="noopener">
-            <div class="timeline-date">Jun 2023 - May 2024</div>
-            <div>
-              <h3>Data Scientist and AI Specialist</h3>
-              <div class="card-subtitle">Leonardo S.p.A. &middot; Rome, Italy</div>
-              <p>
-                Applied AI and data-driven methods in an industrial setting, translating research skills into operational work.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://atlas.cern" target="_blank" rel="noopener">
-            <div class="timeline-date">Mar 2022 - Mar 2023</div>
-            <div>
-              <h3>Intern, ATLAS Experiment</h3>
-              <div class="card-subtitle">CERN &middot; Geneva, Switzerland</div>
-              <p>
-                Contributed to AI systems for particle detection, detector simulation, and Higgs boson studies within the ATLAS collaboration.
-              </p>
-            </div>
-          </a>
-
-          <a class="timeline-item" data-reveal href="https://sparclab.lnf.infn.it" target="_blank" rel="noopener">
-            <div class="timeline-date">Mar 2021 - Aug 2021</div>
-            <div>
-              <h3>Intern</h3>
-              <div class="card-subtitle">LNF, Frascati National Laboratories &middot; Frascati, Italy</div>
-              <p>
-                Researched plasma acceleration in the SPARC_LAB collaboration, studying the interaction of an electron beam with ionized gas.
-              </p>
-            </div>
-          </a>
-        </div>
       </div>
     </section>
 
@@ -1076,114 +227,7 @@
     &copy; <span id="year"></span> Matteo Tusoni. All rights reserved.
   </footer>
 
-  <script>
-    const year = document.getElementById("year");
-    if (year) year.textContent = new Date().getFullYear();
-
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add("is-visible");
-        revealObserver.unobserve(entry.target);
-      });
-    }, { threshold: 0.16 });
-
-    document.querySelectorAll("[data-reveal]").forEach((node) => revealObserver.observe(node));
-
-    const navLinks = Array.from(document.querySelectorAll(".nav a"));
-    const sectionMap = new Map(navLinks.map((link) => [link.getAttribute("href"), link]));
-    const sections = Array.from(document.querySelectorAll("section[id]"));
-    const header = document.querySelector(".site-header");
-
-    const updateActiveNav = () => {
-      const offset = (header ? header.offsetHeight : 0) + 24;
-      let current = sections[0];
-      for (const section of sections) {
-        if (section.getBoundingClientRect().top - offset <= 0) {
-          current = section;
-        }
-      }
-      const active = sectionMap.get(`#${current.id}`);
-      if (!active) return;
-      navLinks.forEach((link) => link.classList.remove("active"));
-      active.classList.add("active");
-    };
-
-    window.addEventListener("scroll", updateActiveNav, { passive: true });
-    window.addEventListener("resize", updateActiveNav);
-    updateActiveNav();
-
-    const emailLink = document.getElementById("email-link");
-    const emailTooltip = document.getElementById("email-copy-tooltip");
-
-    if (emailLink && emailTooltip) {
-      emailLink.addEventListener("click", () => {
-        if (!navigator.clipboard) return;
-        navigator.clipboard.writeText("matteotusoni@gmail.com").then(() => {
-          emailTooltip.classList.add("is-visible");
-          setTimeout(() => emailTooltip.classList.remove("is-visible"), 1500);
-        }).catch(() => {});
-      });
-    }
-
-    const researchGrid = document.getElementById("research-grid");
-    const researchToggleBtn = document.getElementById("research-toggle-btn");
-
-    if (researchGrid && researchToggleBtn) {
-      researchToggleBtn.addEventListener("click", () => {
-        const expanded = researchGrid.classList.toggle("is-expanded");
-        researchToggleBtn.textContent = expanded ? "Show fewer publications" : "See all publications";
-        researchToggleBtn.setAttribute("aria-expanded", String(expanded));
-      });
-    }
-
-    const coauthorsToggleBtn = document.getElementById("coauthors-toggle-btn");
-    const coauthorsList = document.getElementById("coauthors-list");
-
-    if (coauthorsToggleBtn && coauthorsList) {
-      const closeCoauthors = () => {
-        coauthorsList.classList.remove("is-open");
-        coauthorsToggleBtn.setAttribute("aria-expanded", "false");
-      };
-
-      coauthorsToggleBtn.addEventListener("click", (event) => {
-        event.stopPropagation();
-        const open = coauthorsList.classList.toggle("is-open");
-        coauthorsToggleBtn.setAttribute("aria-expanded", String(open));
-      });
-
-      document.addEventListener("click", (event) => {
-        if (!coauthorsList.classList.contains("is-open")) return;
-        if (event.target === coauthorsToggleBtn || coauthorsList.contains(event.target)) return;
-        closeCoauthors();
-      });
-
-      document.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closeCoauthors();
-      });
-    }
-
-    document.querySelectorAll(".btn-cite").forEach((button) => {
-      const originalLabel = button.textContent;
-      button.addEventListener("click", () => {
-        const citation = button.getAttribute("data-cite") || "";
-        const keyMatch = citation.match(/@\w+\{([^,]+),/);
-        const key = keyMatch ? keyMatch[1] : "citation";
-
-        const blob = new Blob([citation], { type: "application/x-bibtex" });
-        const url = URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = `${key}.bib`;
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-        URL.revokeObjectURL(url);
-
-        button.textContent = "Downloaded!";
-        setTimeout(() => { button.textContent = originalLabel; }, 1800);
-      });
-    });
-  </script>
+  <script src="publications.js" defer></script>
+  <script src="site.js" defer></script>
 </body>
 </html>
