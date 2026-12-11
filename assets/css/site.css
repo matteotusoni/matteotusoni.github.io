@@ -127,7 +127,7 @@ main{
   text-align:center;
   background:
     linear-gradient(180deg, rgba(10,10,20,.6), rgba(10,10,20,.82)),
-    url("assets/figures/site/Background.jpg") center/cover no-repeat;
+    url("../figures/site/Background.jpg") center/cover no-repeat;
 }
 
 .hero-inner{

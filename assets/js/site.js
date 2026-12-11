@@ -168,7 +168,7 @@ if (document.querySelector('.nav a[href^="#"]')) {
   window.addEventListener("resize", updateActiveNav);
   updateActiveNav();
 
-  if (location.hash === "#experience") location.replace("pages/news.html");
+  if (location.hash === "#experience") location.replace("assets/pages/news.html");
 }
 
 const emailLink = document.getElementById("email-link");

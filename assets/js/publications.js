@@ -16,7 +16,7 @@ const publications = [
     "actions": [
       {
         "label": "PDF",
-        "url": "PDFs/NeuralABM.pdf"
+        "url": "assets/pdfs/NeuralABM.pdf"
       },
       {
         "url": "https://github.com/matteotusoni/Neural_ABM"
