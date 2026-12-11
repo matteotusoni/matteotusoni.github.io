@@ -670,6 +670,12 @@ a.timeline-item:focus-visible h3{
   margin-top:1rem;
 }
 
+.selected-publications-action{
+  display:flex;
+  justify-content:center;
+  margin-top:1.5rem;
+}
+
 .about-education{
   margin:2rem 0;
 }
@@ -677,7 +683,7 @@ a.timeline-item:focus-visible h3{
 .about-education > h3,
 .selected-publications > h3{
   font-family:var(--serif);
-  font-size:1.5rem;
+  font-size:1.8rem;
   font-weight:700;
   line-height:1.05;
 }
