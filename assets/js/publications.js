@@ -15,8 +15,8 @@ const publications = [
     "description": "Neural Agent-Based Models (Neural ABMs) can be trained on aggregate data to improve macro-level predictions and recover micro-level behavior.",
     "actions": [
       {
-        "label": "PDF",
-        "url": "assets/pdfs/NeuralABM.pdf"
+        "label": "Link",
+        "url": "https://arxiv.org/abs/2612.18257"
       },
       {
         "url": "https://github.com/matteotusoni/Neural_ABM"
